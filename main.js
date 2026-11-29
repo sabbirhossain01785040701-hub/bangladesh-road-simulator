@@ -70,7 +70,7 @@ function animate(){
  vehicle.position.x=THREE.MathUtils.clamp(vehicle.position.x+steer*speed*.018*dt,-3.6,3.6);
  vehicle.rotation.y=-steer*.18;
  // Move the road scenery toward the player to create forward motion.
- const travel=speed*dt*.24;
+ const travel=speed*dt*.24;const travel=speed*dt*.65;
  for(const obj of scene.children){if(obj.userData.moving){obj.position.z+=travel;if(obj.position.z>16)obj.position.z-=450}}
  // The camera follows smoothly from behind.
  camera.position.x+=(vehicle.position.x*.55-camera.position.x)*Math.min(1,dt*3);
