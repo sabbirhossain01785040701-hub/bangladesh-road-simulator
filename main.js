@@ -19,19 +19,19 @@ const mat=(color,roughness=1)=>new THREE.MeshStandardMaterial({color,roughness})
 const ground=new THREE.Mesh(new THREE.PlaneGeometry(500,500),mat(0x57944b)); ground.rotation.x=-Math.PI/2; ground.position.y=-.08; ground.receiveShadow=true; scene.add(ground);
 const road=new THREE.Mesh(new THREE.PlaneGeometry(11,500),mat(0x34383c)); road.rotation.x=-Math.PI/2; road.position.y=0; road.receiveShadow=true; scene.add(road);
 for(const x of [-5.25,5.25]){const line=new THREE.Mesh(new THREE.BoxGeometry(.13,.025,500),mat(0xe8e1c9));line.position.set(x,.025,0);scene.add(line)}
-for(let z=-240;z<250;z+=9){const dash=new THREE.Mesh(new THREE.BoxGeometry(.16,.03,4.5),mat(0xf5e8b5));dash.position.set(0,.03,z);scene.add(dash)}
+for(let z=-240;z<250;z+=9){const dash=new THREE.Mesh(new THREE.BoxGeometry(.16,.03,4.5),mat(0xf5e8b5));dash.position.set(0,.03,z);dash.userData.moving=true;scene.add(dash)}
 // Green paddy fields, roadside trees and simple Bangladesh-style village homes.
 for(let i=0;i<90;i++){
   const z=-220+Math.random()*450, side=Math.random()<.5?-1:1, x=side*(9+Math.random()*24);
   if(Math.random()<.68){
-    const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.16,.23,2,6),mat(0x725033)); trunk.position.set(x,1,z); trunk.castShadow=true; scene.add(trunk);
-    const crown=new THREE.Mesh(new THREE.SphereGeometry(1.25,7,6),mat([0x286b35,0x367c39,0x47883b][i%3])); crown.position.set(x,2.7,z); crown.scale.set(1,1.15,1); crown.castShadow=true; scene.add(crown);
+    const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.16,.23,2,6),mat(0x725033)); trunk.position.set(x,1,z);trunk.userData.moving=true; trunk.castShadow=true; scene.add(trunk);
+    const crown=new THREE.Mesh(new THREE.SphereGeometry(1.25,7,6),mat([0x286b35,0x367c39,0x47883b][i%3])); crown.position.set(x,2.7,z);crown.userData.moving=true; crown.scale.set(1,1.15,1); crown.castShadow=true; scene.add(crown);
   }else{
     const house=new THREE.Group();
     const body=new THREE.Mesh(new THREE.BoxGeometry(3,2.1,3),mat(0xd6c29a));
     body.position.y=1.05; house.add(body);
     const roof=new THREE.Mesh(new THREE.ConeGeometry(2.5,.9,4),mat(0x914c32)); roof.position.y=2.55; roof.rotation.y=Math.PI/4; house.add(roof);
-    house.position.set(x,0,z); scene.add(house);
+    house.position.set(x,0,z);house.userData.moving=true; scene.add(house);
   }
 }
 function makeVehicle(type){
