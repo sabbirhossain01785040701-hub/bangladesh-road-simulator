@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#101820">
+  <title>Bangladesh Road Simulator</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="game">
+    <div class="topbar">
+      <div><strong>BD ROAD SIMULATOR</strong><small>Prototype • Bangladesh</small></div>
+      <div class="stats"><span id="vehicleName">BUS</span><span id="speed">0 km/h</span></div>
+    </div>
+    <div id="scene"></div>
+    <div class="hud">
+      <div class="route">DHAKA → GAZIPUR <small>Training road • Prototype</small></div>
+      <button id="switchVehicle" class="switch">Switch to Car</button>
+    </div>
+    <div class="controls">
+      <div class="steering">
+        <button data-control="left" aria-label="Steer left">◀</button>
+        <button data-control="right" aria-label="Steer right">▶</button>
+      </div>
+      <div class="pedals">
+        <button data-control="brake" class="brake">BRAKE</button>
+        <button data-control="accelerate" class="accelerate">ACCEL</button>
+      </div>
+    </div>
+    <div id="hint">Touch and hold ACCEL to drive. Use ◀ ▶ to steer.</div>
+  </div>
+  <script type="module" src="main.js"></script>
+</body>
+</html>

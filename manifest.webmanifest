@@ -1,0 +1,9 @@
+{
+  "name": "Bangladesh Road Simulator",
+  "short_name": "BD Simulator",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#101820",
+  "theme_color": "#101820",
+  "description": "A free mobile 3D driving simulator prototype."
+}
